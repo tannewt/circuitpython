@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: Emulated ST LPS28DFW pressure and temperature sensor on I3C
+
+compatible: "adafruit,lps28dfw-emul"
+
+include:
+  - i3c-device.yaml

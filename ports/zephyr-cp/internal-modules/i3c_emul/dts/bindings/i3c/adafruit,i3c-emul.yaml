@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0
+
+description: Emulated I3C controller for native_sim
+
+compatible: "adafruit,i3c-emul"
+
+include:
+  - i3c-controller.yaml

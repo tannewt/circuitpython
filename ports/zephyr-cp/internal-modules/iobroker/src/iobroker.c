@@ -104,8 +104,8 @@ int iobroker_pad_gpio(uint16_t soc_pad, uint16_t *gpio_pad_out) {
 #if !IOBROKER_ROUTING
 
 // SoCs without runtime routing: the bus allocate/release API still exists so
-// busio can call it, but every allocate reports -ENOSYS. The implementations
-// for routing SoCs live in src/<vendor>/<soc>/.
+// busio can call it. Allocates without a fixed or routing implementation report
+// -ENOSYS. Platform implementations live in src/<vendor>/<soc>/ or src/emul/.
 int iobroker_i2c_allocate(package_pin_t sda, package_pin_t scl,
     const struct device **dev_out) {
     (void)sda;
@@ -114,29 +114,26 @@ int iobroker_i2c_allocate(package_pin_t sda, package_pin_t scl,
     return -ENOSYS;
 }
 
-#if defined(CONFIG_BOARD_NATIVE_SIM) && DT_HAS_COMPAT_STATUS_OKAY(zephyr_spi_emul_controller)
-// native_sim has no pin routing: any pins get the emulated SPI controller.
-#define NATIVE_SIM_SPI DEVICE_DT_GET_ONE(zephyr_spi_emul_controller)
-static bool native_sim_spi_in_use;
+#if !IOBROKER_I3C
+int iobroker_i3c_allocate(package_pin_t sda, package_pin_t scl,
+    const struct device **dev_out) {
+    (void)sda;
+    (void)scl;
+    (void)dev_out;
+    return -ENOSYS;
+}
 #endif
 
+#if !IOBROKER_SPI
 int iobroker_spi_allocate(package_pin_t clock, package_pin_t mosi,
     package_pin_t miso, const struct device **dev_out) {
     (void)clock;
     (void)mosi;
     (void)miso;
-    #ifdef NATIVE_SIM_SPI
-    if (native_sim_spi_in_use) {
-        return -ENODEV;
-    }
-    native_sim_spi_in_use = true;
-    *dev_out = NATIVE_SIM_SPI;
-    return 0;
-    #else
     (void)dev_out;
     return -ENOSYS;
-    #endif
 }
+#endif
 
 int iobroker_uart_allocate(package_pin_t tx, package_pin_t rx,
     package_pin_t rts, package_pin_t cts, const struct device **dev_out) {
@@ -148,16 +145,13 @@ int iobroker_uart_allocate(package_pin_t tx, package_pin_t rx,
     return -ENOSYS;
 }
 
+#if !IOBROKER_I3C && !IOBROKER_SPI
 bool iobroker_release(const struct device *dev) {
-    #ifdef NATIVE_SIM_SPI
-    if (dev == NATIVE_SIM_SPI) {
-        native_sim_spi_in_use = false;
-    }
-    #endif
     (void)dev;
     LOG_DBG("release: no routing support on this SoC, nothing to release");
     return false;
 }
+#endif
 
 #endif // !IOBROKER_ROUTING
 

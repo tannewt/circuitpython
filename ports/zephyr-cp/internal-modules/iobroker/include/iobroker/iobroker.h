@@ -37,6 +37,23 @@
 #define IOBROKER_ROUTING 0
 #endif
 
+// Fixed I3C controller selection is available for the emulated controller
+// (src/emul/) and the NXP and Renesas RA implementations.
+#if defined(CONFIG_I3C_ADAFRUIT_EMUL) || defined(CONFIG_PINCTRL_NXP_PORT) || \
+    defined(CONFIG_PINCTRL_RENESAS_RA_PFS)
+#define IOBROKER_I3C 1
+#else
+#define IOBROKER_I3C 0
+#endif
+
+// Fixed SPI controller selection is available with native_sim's emulated
+// controller. Runtime-routing platforms provide their own implementation.
+#if IOBROKER_ROUTING || defined(CONFIG_SPI_EMUL)
+#define IOBROKER_SPI 1
+#else
+#define IOBROKER_SPI 0
+#endif
+
 // ADC pad allocation is available when a supported ADC device is built: the
 // nRF SAADC driver (src/nordic/nrf/), the NXP MCX N LPADC
 // (src/nxp/mcxn/) or the emulated ADC (src/emul/, native_sim). Without it
@@ -230,6 +247,8 @@ extern const size_t iobroker_reserved_pads_count;
 // Optional signals may be disconnected (IOBROKER_NO_PIN). Every allocate
 // call must be paired with iobroker_release().
 int iobroker_i2c_allocate(package_pin_t sda, package_pin_t scl,
+    const struct device **dev_out);
+int iobroker_i3c_allocate(package_pin_t sda, package_pin_t scl,
     const struct device **dev_out);
 int iobroker_spi_allocate(package_pin_t clock, package_pin_t mosi,
     package_pin_t miso, const struct device **dev_out);

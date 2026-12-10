@@ -374,6 +374,9 @@ CIRCUITPY_MAX3421E = 0
 #### esp32p4 ##########################################################
 else ifeq ($(IDF_TARGET),esp32p4)
 
+# The ESP32-P4 has an I3C controller with DMA-backed asynchronous transfers.
+CIRCUITPY_ASYNC_I3C ?= 1
+
 # No DAC
 CIRCUITPY_AUDIOIO = 0
 CIRCUITPY_AUDIOFILTERS ?= 1

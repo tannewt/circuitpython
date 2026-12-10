@@ -927,7 +927,8 @@ msgstr ""
 #: shared-bindings/pwmio/PWMOut.c shared-bindings/supervisor/__init__.c
 #: shared-module/aurora_epaper/aurora_framebuffer.c
 #: shared-module/cryptography/hazmat/primitives/asymmetric/ec/EllipticCurvePublicKey.c
-#: shared-module/jpegio/JpegDecoder.c shared-module/lvfontio/OnDiskFont.c
+#: shared-module/fourwire/FourWire.c shared-module/jpegio/JpegDecoder.c
+#: shared-module/lvfontio/OnDiskFont.c
 msgid "Invalid %q"
 msgstr ""
 
@@ -1182,8 +1183,9 @@ msgstr ""
 #: ports/espressif/common-hal/sdioio/SDCard.c
 #: ports/raspberrypi/common-hal/sdioio/SDCard.c
 #: ports/stm/common-hal/sdioio/SDCard.c shared-bindings/audiocore/WaveFile.c
-#: shared-bindings/emmcio/EMMC.c shared-bindings/floppyio/__init__.c
-#: shared-bindings/picogame/Canvas.c shared-module/sdcardio/SDCard.c
+#: shared-bindings/audiocore/__init__.c shared-bindings/emmcio/EMMC.c
+#: shared-bindings/floppyio/__init__.c shared-bindings/picogame/Canvas.c
+#: shared-module/sdcardio/SDCard.c
 #, c-format
 msgid "Buffer must be a multiple of %d bytes"
 msgstr ""
@@ -1904,7 +1906,6 @@ msgid "monitor init failed"
 msgstr ""
 
 #: ports/espressif/common-hal/wifi/Radio.c
-#: ports/zephyr-cp/common-hal/wifi/Radio.c
 msgid "Interface must be started"
 msgstr ""
 
@@ -2093,9 +2094,10 @@ msgstr ""
 msgid "In-buffer elements must be <= 4 bytes long"
 msgstr ""
 
-#: ports/raspberrypi/bindings/wiznet/PIO_SPI.c shared-bindings/async_spi/SPI.c
-#: shared-bindings/bitbangio/I2C.c shared-bindings/bitbangio/SPI.c
-#: shared-bindings/busio/I2C.c shared-bindings/busio/SPI.c
+#: ports/raspberrypi/bindings/wiznet/PIO_SPI.c shared-bindings/async_i3c/I3C.c
+#: shared-bindings/async_spi/SPI.c shared-bindings/bitbangio/I2C.c
+#: shared-bindings/bitbangio/SPI.c shared-bindings/busio/I2C.c
+#: shared-bindings/busio/SPI.c shared-bindings/i3cio/I3C.c
 msgid "Function requires lock"
 msgstr ""
 
@@ -2594,7 +2596,8 @@ msgstr ""
 msgid "%q must be <= %d"
 msgstr ""
 
-#: py/argcheck.c py/runtime.c shared-bindings/bitmapfilter/__init__.c
+#: py/argcheck.c py/runtime.c shared-bindings/_eve/__init__.c
+#: shared-bindings/bitmapfilter/__init__.c
 #: shared-module/audiodelays/MultiTapDelay.c shared-module/synthio/Note.c
 #: shared-module/synthio/__init__.c
 msgid "%q must be of type %q, not %q"
@@ -3471,6 +3474,10 @@ msgstr ""
 msgid "arg must be user-type"
 msgstr ""
 
+#: py/objproperty.c
+msgid "unreadable attribute"
+msgstr ""
+
 #: py/objrange.c py/objslice.c shared-bindings/random/__init__.c
 msgid "%q step cannot be zero"
 msgstr ""
@@ -3629,10 +3636,6 @@ msgstr ""
 #: py/objtype.c
 #, c-format
 msgid "__init__() should return None, not '%s'"
-msgstr ""
-
-#: py/objtype.c py/runtime.c
-msgid "unreadable attribute"
 msgstr ""
 
 #: py/objtype.c py/runtime.c
@@ -4026,6 +4029,10 @@ msgstr ""
 
 #: shared-bindings/analogbufio/BufferedIn.c
 msgid "%q must be a bytearray or array of type 'H' or 'B'"
+msgstr ""
+
+#: shared-bindings/async_i3c/I3C.c
+msgid "Direct CCC requires address; broadcast CCC does not"
 msgstr ""
 
 #: shared-bindings/audiobusio/PDMIn.c

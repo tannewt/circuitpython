@@ -71,7 +71,7 @@ extern const mp_obj_type_t circuitpy_awaitable_type;
 
 // The awaitable that owns a done flag passed to start(), end() or cancel().
 #define CIRCUITPY_AWAITABLE_OF(done_ptr) \
-    ((circuitpy_awaitable_obj_t *)((char *)(done_ptr) - offsetof(circuitpy_awaitable_obj_t, done)))
+    ((circuitpy_awaitable_obj_t *)(void *)((char *)(done_ptr) - offsetof(circuitpy_awaitable_obj_t, done)))
 
 // A lock for asyncio code: `async with lock:`. __aenter__ is an awaitable that takes the lock
 // or waits in line for it; __aexit__ hands the lock to the next in line. Embed it in the

@@ -122,6 +122,9 @@ endif
 ifeq ($(CIRCUITPY_ASYNC_SPI),1)
 SRC_PATTERNS += async_spi/%
 endif
+ifeq ($(CIRCUITPY_ASYNC_I3C),1)
+SRC_PATTERNS += async_i3c/%
+endif
 ifeq ($(CIRCUITPY_ATEXIT),1)
 SRC_PATTERNS += atexit/%
 endif
@@ -287,6 +290,9 @@ SRC_PATTERNS += hmac/%
 endif
 ifeq ($(CIRCUITPY_I2CDISPLAYBUS),1)
 SRC_PATTERNS += i2cdisplaybus/%
+endif
+ifeq ($(CIRCUITPY_I3CIO),1)
+SRC_PATTERNS += i3cio/%
 endif
 ifeq ($(CIRCUITPY_I2CTARGET),1)
 SRC_PATTERNS += i2ctarget/%
@@ -558,6 +564,9 @@ SRC_COMMON_HAL_ALL = \
 	analogio/__init__.c \
 	async_spi/SPI.c \
 	async_spi/__init__.c \
+	async_i3c/Controller.c \
+	async_i3c/Target.c \
+	async_i3c/__init__.c \
 	audiobusio/I2SOut.c \
 	audiobusio/PDMIn.c \
 	audiobusio/__init__.c \
@@ -858,6 +867,8 @@ SRC_SHARED_MODULE_ALL = \
 	gifio/OnDiskGif.c \
 	i2cdisplaybus/__init__.c \
 	i2cdisplaybus/I2CDisplayBus.c \
+	i3cio/Controller.c \
+	i3cio/__init__.c \
 	imagecapture/ParallelImageCapture.c \
 	ipaddress/IPv4Address.c \
 	ipaddress/__init__.c \

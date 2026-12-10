@@ -1177,6 +1177,7 @@ COMPAT_TO_DRIVER = {
     "zephyr_i2s_sdl": "i2s",
     #
     # i3c
+    "adafruit_i3c_emul": "i3c",
     "adi_max32_i3c": "i3c",
     "cdns_i3c": "i3c",
     "ite_it51xxx_i3cm": "i3c",

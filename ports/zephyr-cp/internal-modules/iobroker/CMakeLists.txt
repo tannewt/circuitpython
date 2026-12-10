@@ -17,6 +17,19 @@ zephyr_library_sources_ifdef(CONFIG_PINCTRL_NRF
   src/nordic/nrf/iobroker_route.c
 )
 
+# Fixed I3C controller selection by the requested package pins on NXP PORT SoCs.
+zephyr_library_sources_ifdef(CONFIG_PINCTRL_NXP_PORT
+  src/nxp/iobroker_i3c.c
+)
+zephyr_library_sources_ifdef(CONFIG_PINCTRL_RENESAS_RA_PFS
+  src/renesas/ra/iobroker_i3c.c
+)
+
+# Fixed emulated buses on native_sim.
+zephyr_library_sources_ifdef(CONFIG_BOARD_NATIVE_SIM
+  src/emul/iobroker_bus.c
+)
+
 # Analog pad allocation: the nRF SAADC, the Renesas RA ADC/DAC and the
 # emulated ADC/DAC devices used on native_sim. Other SoCs' implementations go
 # into src/<vendor>/<soc>/ and get a corresponding line here.

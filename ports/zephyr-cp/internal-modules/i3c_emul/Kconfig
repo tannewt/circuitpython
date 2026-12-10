@@ -1,0 +1,15 @@
+# i3c_emul: emulated I3C controller and LPS28DFW target for native_sim tests.
+
+config I3C_ADAFRUIT_EMUL
+	bool "Emulated I3C controller with an LPS28DFW target"
+	default y
+	depends on DT_HAS_ADAFRUIT_I3C_EMUL_ENABLED
+	depends on I3C
+	depends on BOARD_NATIVE_SIM
+	help
+	  Emulated I3C controller (adafruit,i3c-emul) for native_sim tests.
+	  It implements private transfers, legacy I2C transfers, dynamic address
+	  assignment and the common CCCs needed by the Zephyr I3C subsystem. Its
+	  adafruit,lps28dfw-emul child behaves as an LPS28DFW pressure sensor.
+	  With Perfetto tracing, SCL and SDA transitions are emitted as counter
+	  tracks named i3c.scl and i3c.sda.

@@ -30,7 +30,7 @@ $(BUILD)/lib/tlsf/tlsf.o: CFLAGS += -Dalways_inline=unused
 endif
 
 # Awaitable C functions, for the async_* modules.
-ifeq ($(CIRCUITPY_ASYNC_SPI),1)
+ifneq ($(filter 1,$(CIRCUITPY_ASYNC_SPI) $(CIRCUITPY_ASYNC_I3C)),)
 SRC_SUPERVISOR += supervisor/shared/awaitable.c
 endif
 

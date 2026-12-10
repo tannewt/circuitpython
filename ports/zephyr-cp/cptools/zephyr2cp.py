@@ -1152,6 +1152,10 @@ def zephyr_dts_to_cp_board(board_id, portdir, builddir, zephyrbuilddir, mpconfig
                 logger.info("Supported Zephyr input device: %s", underscored)
             elif driver in EXCEPTIONAL_DRIVERS:
                 pass
+            elif driver == "i3c":
+                board_info["async_i3c"] = True
+                board_info["i3cio"] = True
+                logger.info("Supported I3C controller")
             elif driver in BUSIO_CLASSES:
                 # busio driver (i2c, spi, uart)
                 board_info["busio"] = True

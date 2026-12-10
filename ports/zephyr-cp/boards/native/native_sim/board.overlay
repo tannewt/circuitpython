@@ -86,6 +86,26 @@
 };
 
 
+/* Emulated I3C controller and LPS28DFW target. The sensor answers at its
+ * static/dynamic address 0x5c and returns a fixed 1000 hPa, 25 C sample. */
+/ {
+	i3c_emul: i3c-emul {
+		compatible = "adafruit,i3c-emul";
+		status = "okay";
+		#address-cells = <3>;
+		#size-cells = <0>;
+		i3c-scl-hz = <12500000>;
+		i2c-scl-hz = <400000>;
+
+		lps28dfw: lps28dfw@5c0000010428df0001 {
+			compatible = "adafruit,lps28dfw-emul";
+			reg = <0x5c 0x00000104 0x28df0001>;
+			assigned-address = <0x5c>;
+			supports-setaasa;
+		};
+	};
+};
+
 /* An SPI loopback for testing: MOSI wired to MISO. */
 &spi0 {
 	loopback: loopback@0 {

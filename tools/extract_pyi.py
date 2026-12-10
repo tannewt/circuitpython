@@ -102,7 +102,7 @@ def find_stub_issues(tree):
                     "WARN",
                     f"Missing argument type: **{node.kwarg.arg} on line {node.kwarg.lineno}",
                 )
-        elif isinstance(node, ast.FunctionDef):
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             if not is_typed(node.returns):
                 yield ("WARN", f"Missing return type: {node.name} on line {node.lineno}")
 
@@ -130,7 +130,7 @@ def extract_imports(tree):
             collect_annotations(node.annotation)
         elif isinstance(node, ast.Assign):
             collect_annotations(node.value)
-        elif isinstance(node, ast.FunctionDef):
+        elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             collect_annotations(node.returns)
             for deco in node.decorator_list:
                 if isinstance(deco, ast.Name) and (
